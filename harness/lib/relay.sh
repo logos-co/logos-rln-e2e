@@ -202,8 +202,8 @@ relay_check_chain() {
 # which is not routable from the host on Docker Desktop.
 relay_maddr() {
     local node="${1:?relay_maddr <node>}" peerid
-    peerid=$(node_call "$node" delivery_module getNodeInfo MyPeerId | jres | jval)
-    [ -n "$peerid" ] || die_node "$node" "relay: empty MyPeerId"
+    peerid=$(node_call "$node" delivery_module getNodeInfo PeerId | jres | jval)
+    [ -n "$peerid" ] || die_node "$node" "relay: empty PeerId"
     printf '/ip4/127.0.0.1/tcp/%s/p2p/%s' "$E2E_RELAY_PORT" "$peerid"
 }
 

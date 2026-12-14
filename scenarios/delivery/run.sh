@@ -63,7 +63,7 @@ port_of() { case "$1" in n1) echo $((BASE_PORT + 1));; n2) echo $((BASE_PORT + 2
 # Flat WakuNodeConf: relay-only, single shard, discovery off — the proven
 # local-mesh shape from delivery's own e2e suite. listenAddress is loopback
 # (all daemons share this host), so the staticnode multiaddr we build from
-# MyPeerId + the pinned port is directly dialable.
+# PeerId + the pinned port is directly dialable.
 delivery_cfg() {
     local port="$1" peers="$2"
     printf '{"logLevel":"INFO","listenAddress":"127.0.0.1","tcpPort":%s,"clusterId":"%s","numShardsInNetwork":1,"relay":true,"store":false,"filter":false,"lightpush":false,"peerExchange":false,"discv5Discovery":false,"reliabilityEnabled":true%s}' \
@@ -89,8 +89,8 @@ delivery_up() {
     must_call "$node" start "start" >/dev/null
     node_wait_event "$node" delivery_module nodeStarted "$EVT_TIMEOUT" >/dev/null \
         || die_node "$node" "no nodeStarted event within ${EVT_TIMEOUT}s"
-    peerid=$(must_call "$node" getNodeInfo "getNodeInfo MyPeerId" MyPeerId)
-    [ -n "$peerid" ] || die_node "$node" "empty MyPeerId"
+    peerid=$(must_call "$node" getNodeInfo "getNodeInfo PeerId" PeerId)
+    [ -n "$peerid" ] || die_node "$node" "empty PeerId"
     say "$node: delivery up on 127.0.0.1:$port (peer $peerid)"
     sv MADDR "$node" "/ip4/127.0.0.1/tcp/$port/p2p/$peerid"
 }

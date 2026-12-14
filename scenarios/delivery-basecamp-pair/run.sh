@@ -203,12 +203,12 @@ delivery_up_on() {
     peerid=""
     local _t
     for _t in $(seq 1 60); do
-        peerid=$(bc_call_on "$label" delivery_module getNodeInfo '["MyPeerId"]' 2>/dev/null \
+        peerid=$(bc_call_on "$label" delivery_module getNodeInfo '["PeerId"]' 2>/dev/null \
             | grep -oE '"value":"[^"]+"' | cut -d'"' -f4) || peerid=""
         [ -n "$peerid" ] && break
         sleep 1
     done
-    [ -n "$peerid" ] || die "$label: getNodeInfo never returned MyPeerId"
+    [ -n "$peerid" ] || die "$label: getNodeInfo never returned PeerId"
     bc_must_on "$label" subscribe "subscribe" "$(jq -cn --arg t "$TOPIC" '[$t]')" >/dev/null
     sv BCADDR "$label" "/ip4/127.0.0.1/tcp/$port/p2p/$peerid"
     say "$label: delivery up on 127.0.0.1:$port, subscribed to $TOPIC"
