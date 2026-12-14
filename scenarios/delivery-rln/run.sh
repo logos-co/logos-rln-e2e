@@ -618,8 +618,8 @@ delivery_up() {
     must_call "$node" start "start (dispatch)" >/dev/null
     node_wait_event "$node" delivery_module nodeStarted "$EVT_TIMEOUT" >/dev/null \
         || die "$node: no nodeStarted within ${EVT_TIMEOUT}s (RLN legs unanswered? see responder log)"
-    peerid=$(must_call "$node" getNodeInfo "getNodeInfo MyPeerId" MyPeerId)
-    [ -n "$peerid" ] || die "$node: empty MyPeerId"
+    peerid=$(must_call "$node" getNodeInfo "getNodeInfo PeerId" PeerId)
+    [ -n "$peerid" ] || die "$node: empty PeerId"
     say "$node: delivery up on 127.0.0.1:$port (peer $peerid)"
     sv MADDR "$node" "/ip4/127.0.0.1/tcp/$port/p2p/$peerid"
 }

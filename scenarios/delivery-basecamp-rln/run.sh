@@ -207,8 +207,8 @@ delivery_wait_rln_ready n1
 must_call n1 start "start (dispatch)" >/dev/null
 node_wait_event n1 delivery_module nodeStarted "$EVT_TIMEOUT" >/dev/null \
     || die "n1: no nodeStarted within ${EVT_TIMEOUT}s"
-PEERID=$(must_call n1 getNodeInfo "getNodeInfo MyPeerId" MyPeerId)
-[ -n "$PEERID" ] || die "n1: empty MyPeerId"
+PEERID=$(must_call n1 getNodeInfo "getNodeInfo PeerId" PeerId)
+[ -n "$PEERID" ] || die "n1: empty PeerId"
 N1_MADDR="/ip4/127.0.0.1/tcp/$(( BASE_PORT + 1 ))/p2p/$PEERID"
 must_call n1 subscribe "subscribe" "$TOPIC" >/dev/null
 say "n1: delivery up, bridge installed from the preset at createNode, subscribed to $TOPIC — maddr $N1_MADDR"
@@ -303,7 +303,7 @@ delivery_wait_rln_ready_bc
 bc_must start "start (dispatch)" >/dev/null
 BC_PEER=""
 for _t in $(seq 1 "$EVT_TIMEOUT"); do
-    BC_PEER=$(bc_call delivery_module getNodeInfo '["MyPeerId"]' 2>/dev/null | grep -oE '"value":"[^"]+"' | cut -d'"' -f4) || BC_PEER=""
+    BC_PEER=$(bc_call delivery_module getNodeInfo '["PeerId"]' 2>/dev/null | grep -oE '"value":"[^"]+"' | cut -d'"' -f4) || BC_PEER=""
     [ -n "$BC_PEER" ] && break
     sleep 1
 done

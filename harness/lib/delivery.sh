@@ -335,8 +335,8 @@ delivery_node_start() {
     delivery_must_call "$node" start "start (dispatch)" >/dev/null
     node_wait_event "$node" delivery_module nodeStarted "$evt_timeout" >/dev/null \
         || die_node "$node" "no nodeStarted within ${evt_timeout}s"
-    peerid=$(delivery_must_call "$node" getNodeInfo "getNodeInfo MyPeerId" MyPeerId)
-    [ -n "$peerid" ] || die_node "$node" "empty MyPeerId"
+    peerid=$(delivery_must_call "$node" getNodeInfo "getNodeInfo PeerId" PeerId)
+    [ -n "$peerid" ] || die_node "$node" "empty PeerId"
     printf '%s' "$peerid"
 }
 

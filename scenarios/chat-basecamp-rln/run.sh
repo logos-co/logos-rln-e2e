@@ -234,8 +234,8 @@ for _t in $(seq 1 30); do
     sleep 2
 done
 [ -n "$B_ADDR" ] || die "n1: chat get_address never returned an address"
-PEERID=$(must_call n1 getNodeInfo "getNodeInfo MyPeerId" MyPeerId)
-[ -n "$PEERID" ] || die "n1: empty MyPeerId"
+PEERID=$(must_call n1 getNodeInfo "getNodeInfo PeerId" PeerId)
+[ -n "$PEERID" ] || die "n1: empty PeerId"
 N1_MADDR="/ip4/127.0.0.1/tcp/$(( BASE_PORT + 1 ))/p2p/$PEERID"
 say "n1: chat B up — addr $B_ADDR, maddr $N1_MADDR"
 
